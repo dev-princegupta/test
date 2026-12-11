@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FocusLab — 30 दिन में Deep Focus | Psychology Annotated Sales Page Template</title>
+<meta name="description" content="Psychology और persuasion के हिसाब से annotated sales/landing page template — हर section पर लिखा है कि वो क्या करता है और क्यों काम करता है.">
+
+<!--
+=====================================================================
+  PSYCHOLOGY-ANNOTATED SALES / LANDING PAGE TEMPLATE
+=====================================================================
+  यह फाइल एक "reference template" है। हर section के ऊपर एक पीला
+  "🧠 Psychology Note" box है जो बताता है:
+    1) यह section क्या करता है (Job)
+    2) कौन सा psychological principle use हो रहा है
+    3) क्यों काम करता है
+    4) Pro tip — अपने page पर कैसे लगाएँ
+
+  • ऊपर दाएँ "🧠 Notes" बटन से notes ON/OFF करें (या keyboard पर "N")
+  • "🗺️ Flow" बटन से पूरे page का persuasion flow देखें
+  • Live page बनाते समय: <div class="psy-note"> वाले blocks हटा दें
+    (या body से "show-notes" class हटा दें — notes छिप जाएँगे)
+
+  FLOW (Awareness → Interest → Desire → Action  /  AIDA + PAS):
+  Attention → Trust → Pain → Solution → Proof → Offer → Risk-removal
+  → Urgency → Objections → Final Action
+=====================================================================
+-->
+
+<style>
+/* ============ DESIGN TOKENS ============ */
+:root{
+  --bg:#ffffff; --bg-soft:#f6f7fb; --ink:#14161f; --muted:#5b6070;
+  --brand:#5b3df5; --brand-dark:#3f25d1; --accent:#ff6a3d; --ok:#16a34a; --bad:#dc2626;
+  --line:#e6e8f0; --radius:16px; --shadow:0 10px 30px rgba(20,22,31,.08);
+  --note-bg:#fff8db; --note-line:#f2c94c; --note-ink:#5a4500;
+  --maxw:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari","Noto Sans",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+section{padding:80px 0;position:relative}
+.soft{background:var(--bg-soft)}
+.dark{background:#11121a;color:#eef0f7}
+.dark .muted{color:#a9aec0}
+h1,h2,h3{line-height:1.2;letter-spacing:-.02em}
+h1{font-size:clamp(2.1rem,5vw,3.6rem)}
+h2{font-size:clamp(1.7rem,3.6vw,2.5rem);margin-bottom:14px}
+h3{font-size:1.2rem;margin-bottom:8px}
+.muted{color:var(--muted)}
+.center{text-align:center}
+.eyebrow{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);margin-bottom:10px}
+.lead{font-size:1.15rem;max-width:720px}
+.center .lead{margin:0 auto}
+.grid{display:grid;gap:22px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:860px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+.dark .card{background:#1a1c27;border-color:#2a2d3d}
+.hl{background:linear-gradient(transparent 60%,#ffe27a 60%)}
+.dark .hl{background:linear-gradient(transparent 60%,#5b3df5 60%)}
+
+/* ============ BUTTONS ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:#fff;font-weight:800;font-size:1.08rem;padding:17px 30px;border-radius:12px;text-decoration:none;border:0;cursor:pointer;box-shadow:0 8px 20px rgba(255,106,61,.35);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(255,106,61,.45)}
+.btn small{display:block;font-weight:500;font-size:.75rem;opacity:.9}
+.btn-ghost{background:transparent;color:var(--ink);box-shadow:none;border:2px solid var(--line)}
+.btn-ghost:hover{box-shadow:none;border-color:var(--ink)}
+.btn-pulse{animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,106,61,.5)}70%{box-shadow:0 0 0 16px rgba(255,106,61,0)}}
+.cta-sub{font-size:.85rem;color:var(--muted);margin-top:10px}
+
+/* ============ PSYCHOLOGY NOTES (annotation layer) ============ */
+.psy-note{display:none;background:var(--note-bg);border:2px dashed var(--note-line);color:var(--note-ink);border-radius:14px;padding:16px 18px;margin:0 auto 34px;max-width:var(--maxw);font-size:.92rem;line-height:1.55;position:relative;z-index:2}
+body.show-notes .psy-note{display:block}
+.psy-note .psy-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.psy-num{background:#5a4500;color:#fff8db;font-weight:800;border-radius:8px;padding:2px 9px;font-size:.82rem}
+.psy-title{font-weight:800;font-size:1rem}
+.psy-tag{background:#fff;border:1px solid var(--note-line);border-radius:999px;padding:1px 10px;font-size:.78rem;font-weight:700}
+.psy-note dl{display:grid;grid-template-columns:130px 1fr;gap:4px 12px}
+.psy-note dt{font-weight:800}
+@media(max-width:640px){.psy-note dl{grid-template-columns:1fr}.psy-note dt{margin-top:6px}}
+.psy-inline{display:none;background:var(--note-bg);color:var(--note-ink);border:1px dashed var(--note-line);font-size:.75rem;font-weight:700;border-radius:6px;padding:1px 7px;margin:4px 0;vertical-align:middle}
+body.show-notes .psy-inline{display:inline-block}
+.dark .psy-note{margin-bottom:34px}
+
+/* Floating tool buttons */
+.tools{position:fixed;right:16px;top:122px;z-index:60;display:flex;flex-direction:column;gap:8px}
+.tool-btn{background:#14161f;color:#fff;border:0;border-radius:10px;padding:9px 13px;font-weight:700;font-size:.85rem;cursor:pointer;box-shadow:var(--shadow)}
+.tool-btn.on{background:#f2c94c;color:#14161f}
+
+/* Flow map drawer */
+.flow{position:fixed;top:0;right:0;height:100%;width:min(380px,92vw);background:#fff;z-index:80;box-shadow:-10px 0 30px rgba(0,0,0,.15);transform:translateX(105%);transition:transform .25s;overflow:auto;padding:22px}
+.flow.open{transform:none}
+.flow h3{display:flex;justify-content:space-between;align-items:center}
+.flow ol{list-style:none;margin-top:12px}
+.flow li a{display:flex;gap:10px;padding:8px 10px;border-radius:8px;text-decoration:none;font-size:.9rem}
+.flow li a:hover{background:var(--bg-soft)}
+.flow li b{min-width:28px;color:var(--brand)}
+.flow .stage{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:14px 0 2px 10px}
+
+/* ============ 01 ANNOUNCEMENT BAR ============ */
+.announce{background:#14161f;color:#fff;text-align:center;font-size:.92rem;padding:10px 14px;padding-right:120px}
+.announce b{color:#ffd24a}
+
+/* ============ 02 NAV ============ */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:900;font-size:1.3rem;text-decoration:none}
+.logo span{color:var(--brand)}
+.nav-links{display:flex;gap:22px;align-items:center}
+.nav-links a{text-decoration:none;font-weight:600;font-size:.95rem;color:var(--muted)}
+.nav .btn{padding:10px 18px;font-size:.92rem}
+@media(max-width:860px){.nav-links a:not(.btn){display:none}}
+.progress{position:absolute;left:0;bottom:-1px;height:3px;background:linear-gradient(90deg,var(--brand),var(--accent));width:0}
+
+/* ============ 03 HERO ============ */
+.hero{padding:70px 0 60px;background:radial-gradient(1000px 500px at 80% -10%,#ece7ff,transparent),radial-gradient(800px 400px at 0% 110%,#ffe9e1,transparent)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:46px;align-items:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+.hero p.lead{margin:18px 0 26px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.micro-proof{display:flex;align-items:center;gap:12px;margin-top:22px;font-size:.92rem}
+.avatars{display:flex}
+.avatars span{width:36px;height:36px;border-radius:50%;border:3px solid #fff;margin-left:-10px;display:grid;place-items:center;font-weight:800;color:#fff;font-size:.8rem}
+.avatars span:first-child{margin-left:0}
+.stars{color:#f5a524;letter-spacing:2px}
+.hero-visual{background:#fff;border-radius:22px;box-shadow:0 30px 60px rgba(63,37,209,.18);padding:22px;border:1px solid var(--line)}
+.mock-top{display:flex;gap:6px;margin-bottom:16px}
+.mock-top i{width:11px;height:11px;border-radius:50%;background:#e5e7eb}
+.mock-row{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:10px;background:var(--bg-soft);margin-bottom:10px;font-weight:600;font-size:.95rem}
+.bar{height:8px;border-radius:999px;background:#e5e7eb;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--accent))}
+
+/* ============ 04 LOGOS ============ */
+.logos{padding:34px 0;border-bottom:1px solid var(--line)}
+.logo-row{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 46px;margin-top:14px}
+.logo-row span{font-weight:900;font-size:1.25rem;color:#a3a8b8;letter-spacing:.02em}
+
+/* ============ 05/06 PAIN ============ */
+.pain-list{list-style:none;margin-top:26px}
+.pain-list li{display:flex;gap:14px;padding:14px 0;border-bottom:1px dashed var(--line);font-size:1.05rem}
+.pain-list li::before{content:"✗";color:var(--bad);font-weight:900}
+.cost-box{background:#fff1f1;border:1px solid #ffd2d2;border-radius:var(--radius);padding:26px}
+.cost-num{font-size:3rem;font-weight:900;color:var(--bad)}
+
+/* ============ 08 BEFORE/AFTER ============ */
+.ba{display:grid;grid-template-columns:1fr 1fr;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+@media(max-width:700px){.ba{grid-template-columns:1fr}}
+.ba > div{padding:30px}
+.ba .before{background:#fff4f2}
+.ba .after{background:#effcf3}
+.ba ul{list-style:none;margin-top:12px}
+.ba li{padding:7px 0}
+.ba .before li::before{content:"😩 ";}
+.ba .after li::before{content:"✅ ";}
+
+/* ============ 10 STEPS ============ */
+.step-num{width:46px;height:46px;border-radius:12px;background:var(--brand);color:#fff;font-weight:900;display:grid;place-items:center;font-size:1.2rem;margin-bottom:14px}
+
+/* ============ 12 STATS ============ */
+.stat{font-size:2.8rem;font-weight:900;color:var(--brand)}
+.dark .stat{color:#b9a9ff}
+
+/* ============ 13 DEMO ============ */
+.demo{aspect-ratio:16/9;border-radius:20px;background:linear-gradient(135deg,#3f25d1,#ff6a3d);display:grid;place-items:center;color:#fff;position:relative;overflow:hidden;cursor:pointer;box-shadow:0 30px 60px rgba(63,37,209,.25)}
+.play{width:86px;height:86px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;color:var(--brand);font-size:2rem;transition:transform .2s}
+.demo:hover .play{transform:scale(1.08)}
+.demo .dur{position:absolute;bottom:16px;right:18px;background:rgba(0,0,0,.45);border-radius:8px;padding:3px 10px;font-size:.85rem}
+
+/* ============ 14 TESTIMONIALS ============ */
+.t-card p{font-size:1rem;margin:12px 0 16px}
+.t-who{display:flex;gap:12px;align-items:center}
+.t-ava{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800}
+.t-who small{display:block;color:var(--muted)}
+.verified{font-size:.75rem;color:var(--ok);font-weight:700}
+
+/* ============ 15 CASE STUDY ============ */
+.case{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:center}
+@media(max-width:860px){.case{grid-template-columns:1fr}}
+.case-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.case-metrics div{background:#fff;border-radius:12px;padding:14px;text-align:center;border:1px solid var(--line)}
+.case-metrics b{display:block;font-size:1.6rem;color:var(--ok)}
+.big-quote{font-size:1.4rem;font-weight:700;line-height:1.4}
+
+/* ============ 17 COMPARE ============ */
+.compare{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.compare th,.compare td{padding:15px 16px;border-bottom:1px solid var(--line);text-align:center;font-size:.95rem}
+.compare th:first-child,.compare td:first-child{text-align:left}
+.compare thead th{background:#14161f;color:#fff}
+.compare .us{background:#f2efff;font-weight:800}
+.compare thead .us{background:var(--brand)}
+.y{color:var(--ok);font-weight:900}.n{color:var(--bad);font-weight:900}
+.table-scroll{overflow-x:auto}
+
+/* ============ 18 FOR / NOT FOR ============ */
+.fit li{list-style:none;padding:8px 0}
+.fit.yes li::before{content:"👍 "}
+.fit.no li::before{content:"🚫 "}
+
+/* ============ 19 VALUE STACK ============ */
+.stack-row{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px dashed var(--line)}
+.stack-row s{color:var(--muted)}
+.stack-total{display:flex;justify-content:space-between;font-size:1.3rem;font-weight:900;padding-top:18px}
+.tag-bonus{background:var(--accent);color:#fff;font-size:.72rem;font-weight:800;border-radius:6px;padding:2px 8px;margin-right:6px}
+
+/* ============ 20 PRICING ============ */
+.price-card{text-align:center;position:relative;display:flex;flex-direction:column}
+.price-card.popular{border:3px solid var(--brand);transform:scale(1.04);box-shadow:0 30px 60px rgba(91,61,245,.22)}
+@media(max-width:860px){.price-card.popular{transform:none}}
+.ribbon{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--brand);color:#fff;font-size:.78rem;font-weight:800;padding:4px 14px;border-radius:999px;white-space:nowrap}
+.price{font-size:2.8rem;font-weight:900;margin:8px 0 0}
+.price s{font-size:1.2rem;color:var(--muted);font-weight:600;margin-right:6px}
+.per{color:var(--muted);font-size:.9rem;margin-bottom:16px}
+.price-card ul{list-style:none;text-align:left;margin:16px 0 22px;flex:1}
+.price-card li{padding:6px 0;font-size:.95rem}
+.price-card li::before{content:"✓ ";color:var(--ok);font-weight:900}
+.price-card li.off{color:#a3a8b8}
+.price-card li.off::before{content:"— ";color:#a3a8b8}
+.price-card .btn{width:100%}
+.save-badge{display:inline-block;background:#dcfce7;color:var(--ok);font-weight:800;font-size:.8rem;border-radius:999px;padding:2px 10px}
+.pay-icons{margin-top:22px;font-size:.88rem;color:var(--muted)}
+
+/* ============ 21 GUARANTEE ============ */
+.guarantee{display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center;background:#fff;border:2px solid #bbf7d0;border-radius:22px;padding:34px}
+@media(max-width:700px){.guarantee{grid-template-columns:1fr;text-align:center}.seal{margin:0 auto}}
+.seal{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#22c55e,#15803d);color:#fff;display:grid;place-items:center;text-align:center;font-weight:900;line-height:1.1;box-shadow:0 0 0 8px #dcfce7}
+.seal b{font-size:2.6rem;display:block}
+
+/* ============ 22 COUNTDOWN ============ */
+.countdown{display:flex;justify-content:center;gap:14px;margin:24px 0}
+.countdown div{background:#fff;color:var(--ink);border-radius:14px;min-width:84px;padding:14px 8px}
+.countdown b{display:block;font-size:2.2rem;font-weight:900;line-height:1}
+.countdown small{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.seats{max-width:440px;margin:0 auto}
+.seats .bar{height:12px;background:#2a2d3d}
+
+/* ============ 23 FAQ ============ */
+.faq{max-width:800px;margin:30px auto 0}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;padding:0 20px}
+.faq summary{cursor:pointer;font-weight:700;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";font-size:1.4rem;color:var(--brand)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding-bottom:18px;color:var(--muted)}
+
+/* ============ 24/25 FINAL CTA + PS ============ */
+.final{background:linear-gradient(135deg,#3f25d1,#5b3df5 55%,#ff6a3d);color:#fff;text-align:center}
+.final .lead{color:#eae6ff}
+.final .recap{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin:22px 0 28px;font-weight:600}
+.final .btn{background:#fff;color:var(--brand-dark);box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.final .cta-sub{color:#e6e1ff}
+.two-choice{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:30px auto 0;text-align:left}
+@media(max-width:700px){.two-choice{grid-template-columns:1fr}}
+.two-choice div{background:rgba(255,255,255,.1);border-radius:14px;padding:18px}
+.ps{max-width:760px;margin:0 auto;font-size:1.05rem}
+.ps p{margin-bottom:14px}
+.sign{font-family:"Brush Script MT","Segoe Script",cursive;font-size:2rem;color:var(--brand)}
+
+/* ============ 26 FOOTER ============ */
+footer{background:#0c0d13;color:#9aa0b4;padding:46px 0 110px;font-size:.88rem}
+footer .grid{grid-template-columns:2fr 1fr 1fr}
+@media(max-width:700px){footer .grid{grid-template-columns:1fr}}
+footer a{text-decoration:none;display:block;padding:3px 0}
+footer a:hover{color:#fff}
+.disclaimer{border-top:1px solid #23252f;margin-top:26px;padding-top:18px;font-size:.78rem}
+
+/* ============ 27 STICKY MOBILE CTA ============ */
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(0,0,0,.08);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:55;transform:translateY(110%);transition:transform .3s}
+.sticky-cta.show{transform:none}
+.sticky-cta .btn{padding:12px 20px;font-size:.95rem}
+.sticky-cta .sc-text{font-size:.88rem;line-height:1.3}
+
+/* ============ 28 SOCIAL PROOF TOAST ============ */
+.toast{position:fixed;left:16px;bottom:86px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:14px;padding:12px 16px;display:flex;gap:12px;align-items:center;z-index:56;max-width:320px;font-size:.88rem;transform:translateX(-130%);transition:transform .35s}
+.toast.show{transform:none}
+.toast .t-ava{width:38px;height:38px;flex:none}
+
+/* ============ 29 EXIT INTENT ============ */
+.modal-bg{position:fixed;inset:0;background:rgba(10,11,18,.6);display:none;place-items:center;z-index:90;padding:20px}
+.modal-bg.open{display:grid}
+.modal{background:#fff;border-radius:22px;max-width:480px;width:100%;padding:34px;text-align:center;position:relative}
+.modal .x{position:absolute;top:12px;right:16px;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--muted)}
+.modal input{width:100%;padding:15px;border:2px solid var(--line);border-radius:12px;font-size:1rem;margin:16px 0 10px}
+.modal .no-thanks{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;margin-top:12px;font-size:.85rem}
+
+/* Reveal on scroll */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.btn-pulse{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+
+<body class="show-notes">
+
+<!-- Annotation tools (live page में हटा दें) -->
+<div class="tools">
+  <button class="tool-btn on" id="toggleNotes" title="Shortcut: N">🧠 Notes: ON</button>
+  <button class="tool-btn" id="toggleFlow">🗺️ Flow</button>
+</div>
+
+<aside class="flow" id="flow" aria-label="Persuasion flow map">
+  <h3>🗺️ Persuasion Flow <button class="tool-btn" id="closeFlow">✕</button></h3>
+  <p class="muted" style="font-size:.85rem;margin-top:6px">Visitor का दिमाग इसी क्रम में "हाँ" तक पहुँचता है। किसी भी step पर click करें।</p>
+  <ol id="flowList"></ol>
+</aside>
+
+<!-- ================================================================
+     01. ANNOUNCEMENT BAR — Urgency + Scarcity
+================================================================= -->
+<div class="announce" id="s01" data-stage="ATTENTION" data-name="Announcement Bar">
+  🔥 <b>Early-bird batch:</b> 40% OFF सिर्फ <b id="annTimer">--:--:--</b> और — उसके बाद price बढ़ जाएगा
+</div>
+
+<!-- ================================================================
+     02. NAVBAR — Clarity + Low friction
+================================================================= -->
+<header class="nav" id="s02" data-stage="ATTENTION" data-name="Sticky Navbar + Scroll Progress">
+  <div class="wrap">
+    <a href="#" class="logo">Focus<span>Lab</span></a>
+    <nav class="nav-links">
+      <a href="#s10">कैसे काम करता है</a>
+      <a href="#s14">Reviews</a>
+      <a href="#s20">Pricing</a>
+      <a href="#s23">FAQ</a>
+      <a href="#s20" class="btn">Join करें →</a>
+    </nav>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<div class="wrap" style="padding-top:20px">
+  <div class="psy-note">
+    <div class="psy-head"><span class="psy-num">#01</span><span class="psy-title">Announcement Bar</span><span class="psy-tag">Urgency</span><span class="psy-tag">Scarcity</span><span class="psy-tag">Priming</span></div>
+    <dl>
+      <dt>क्या करता है</dt><dd>Page खुलते ही सबसे पहली line में "offer + deadline" दिखाता है।</dd>
+      <dt>Psychology</dt><dd><b>Scarcity / Urgency:</b> जो चीज़ कम या सीमित समय के लिए हो, दिमाग उसे ज़्यादा कीमती मानता है। <b>Priming:</b> visitor पूरा page "deal" वाले mindset से पढ़ता है।</dd>
+      <dt>Pro tip</dt><dd>Deadline हमेशा <b>असली</b> रखें। Fake timer (जो refresh पर reset हो) trust तोड़ता है और कई देशों में consumer law के खिलाफ है।</dd>
+    </dl>
+  </div>
+  <div class="psy-note">
+    <div class="psy-head"><span class="psy-num">#02</span><span class="psy-title">Sticky Navbar + Scroll Progress Bar</span><span class="psy-tag">Hick's Law</span><span class="psy-tag">Goal-Gradient Effect</span></div>
+    <dl>
+      <dt>क्या करता है</dt><dd>कम links (सिर्फ 4) + हमेशा दिखने वाला CTA बटन। नीचे पतली progress bar बताती है कितना page पढ़ लिया।</dd>
+      <dt>Psychology</dt><dd><b>Hick's Law:</b> जितने ज़्यादा options, decision उतना slow — इसलिए sales page पर menu छोटा रखें। <b>Goal-Gradient:</b> progress दिखती है तो इंसान "पूरा करना" चाहता है, scroll depth बढ़ती है।</dd>
+      <dt>Pro tip</dt><dd>Pure sales page पर बाहर जाने वाले links (blog, about, social) न दें — हर exit link एक leak है।</dd>
+    </dl>
+  </div>
+</div>
+
+<!-- ================================================================
+     03. HERO — Value Proposition (5-second test)
+================================================================= -->
+<section class="hero" id="s03" data-stage="ATTENTION" data-name="Hero (Headline + CTA)">
+  <div class="wrap" style="display:block">
+    <div class="psy-note">
+      <div class="psy-head"><span class="psy-num">#03</span><span class="psy-title">Hero Section</span><span class="psy-tag">5-Second Rule</span><span class="psy-tag">Specificity</span><span class="psy-tag">Von Restorff</span><span class="psy-tag">Bandwagon</span></div>
+      <dl>
+        <dt>क्या करता है</dt><dd>5 सेकंड में बताता है: <b>क्या मिलेगा, किसके लिए, कितने समय में</b> — और एक साफ़ action देता है।</dd>
+        <dt>Psychology</dt><dd><b>Specificity:</b> "30 दिन", "2 घंटे" जैसे exact numbers vague claims से ज़्यादा believable लगते हैं। <b>Von Restorff (Isolation) Effect:</b> CTA का रंग page में सबसे अलग (orange) है, इसलिए आँख वहीं जाती है। <b>Bandwagon:</b> "12,400+ लोग" — दूसरे कर रहे हैं तो safe है।</dd>
+        <dt>Formula</dt><dd>Headline = [Dream Outcome] + [Time frame] + [बिना बड़े दर्द के]. Sub-headline = कैसे / किसके लिए. CTA = action verb + benefit ("Start करें" नहीं, "मेरा Focus वापस चाहिए")।</dd>
+        <dt>Pro tip</dt><dd>CTA के नीचे micro-copy ("कोई risk नहीं • 30-day refund") — click करने का डर (friction) कम करता है।</dd>
+      </dl>
+    </div>
+  </div>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Students, Creators और Professionals के लिए</span>
+      <h1>30 दिन में <span class="hl">रोज़ 2 घंटे Deep Focus</span> — बिना Phone फेंके, बिना Willpower के</h1>
+      <p class="lead muted">FocusLab एक step-by-step system है जो आपके दिमाग की distraction वाली आदत को science-backed तरीके से rewire करता है — सिर्फ 15 मिनट रोज़।</p>
+      <div class="hero-ctas">
+        <a href="#s20" class="btn btn-pulse">हाँ, मुझे Focus वापस चाहिए →</a>
+        <a href="#s13" class="btn btn-ghost">▶ 2-min Demo देखें</a>
+      </div>
+      <p class="cta-sub">🔒 30-Day Money-Back Guarantee • Instant Access • कोई hidden charge नहीं</p>
+      <div class="micro-proof">
+        <div class="avatars">
+          <span style="background:#5b3df5">RS</span><span style="background:#ff6a3d">AK</span><span style="background:#16a34a">PM</span><span style="background:#0ea5e9">NJ</span>
+        </div>
+        <div><span class="stars">★★★★★</span> <b>4.9/5</b><br><span class="muted"><b>12,400+</b> लोग पहले से use कर रहे हैं</span></div>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="mock-top"><i></i><i></i><i></i></div>
+      <div class="mock-row"><span>🎯 आज का Deep Work</span><span style="color:var(--ok)">2h 14m</span></div>
+      <div class="mock-row" style="display:block"><span>📈 Focus Score</span><div class="bar"><i style="width:86%"></i></div></div>
+      <div class="mock-row"><span>📵 Phone pickups</span><span style="color:var(--ok)">↓ 63%</span></div>
+      <div class="mock-row"><span>🔥 Streak</span><span>21 दिन</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     04. TRUST LOGOS — Authority
+================================================================= -->
+<section class="logos" id="s04" data-stage="TRUST" data-name="Logo Bar (As Seen In)">
+  <div class="wrap center">
+    <div class="psy-note" style="text-align:left">
+      <div class="psy-head"><span class="psy-num">#04</span><span class="psy-title">"As Seen In" Logo Bar</span><span class="psy-tag">Authority</span><span class="psy-tag">Halo Effect</span></div>
+      <dl>
+        <dt>क्या करता है</dt><dd>Hero के ठीक नीचे जाने-माने brands / media के logos — "ये legit है" का instant signal।</dd>
+        <dt>Psychology</dt><dd><b>Authority (Cialdini):</b> लोग trusted institutions से जुड़ी चीज़ पर जल्दी भरोसा करते हैं। <b>Halo Effect:</b> बड़े brand की चमक आपके product पर transfer हो जाती है।</dd>
+        <dt>Pro tip</dt><dd>सिर्फ वही logos लगाएँ जहाँ सच में feature/client हुए हों। Logos grey रखें ताकि ध्यान CTA से न हटे।</dd>
+      </dl>
+    </div>
+    <p class="muted" style="font-size:.85rem;font-weight:700;letter-spacing:.1em">AS FEATURED IN (उदाहरण के लिए placeholder names)</p>
+    <div class="logo-row"><span>TECHDAILY</span><span>STARTUP TIMES</span><span>MINDMAG</span><span>EDU WEEKLY</span><span>CREATOR HQ</span></div>
+  </div>
+</section>
+
+<!-- ================================================================
+     05. PROBLEM — Pain identification (PAS: Problem)
+================================================================= -->
+<section id="s05" data-stage="PAIN" data-name="Problem (Pain Points)">
+  <div class="wrap">
+    <div class="psy-note">
+      <div class="psy-head"><span class="psy-num">#05</span><span class="psy-title">Problem Section</span><span class="psy-tag">PAS — Problem</span><span class="psy-tag">Mirroring</span><span class="psy-tag">"Yes Ladder"</span></div>
+      <dl>
+        <dt>क्या करता है</dt><dd>Visitor की problem उसी के शब्दों में बोलता है ताकि उसे लगे "ये तो मेरी बात कर रहे हैं"।</dd>
+        <dt>Psychology</dt><dd><b>Mirroring / Empathy:</b> जो हमारी problem हमसे बेहतर समझे, हम उसका solution भी मानने लगते हैं। <b>Yes Ladder (Commitment):</b> हर bullet पर दिमाग "हाँ, मेरे साथ भी" बोलता है — छोटे-छोटे yes आगे बड़े yes (purchase) को आसान बनाते हैं।</dd>
+        <dt>Pro tip</dt><dd>Customer interviews / reviews से exact phrases उठाएँ। "आप" में लिखें, "हम" में नहीं।</dd>
+      </dl>
+    </div>
+    <div class="grid g2" style="align-items:center">
+      <div>
+        <span class="eyebrow">सच बताइए…</span>
+        <h2>क्या आपके साथ भी ऐसा होता है?</h2>
+        <ul class="pain-list">
+          <li>पढ़ने/काम करने बैठते हैं और 5 मिनट में हाथ phone पर चला जाता है</li>
+          <li>पूरा दिन "busy" रहते हैं पर रात को लगता है कुछ असली काम हुआ ही नहीं</li>
+          <li>Reels/Shorts "बस 2 मिनट" के लिए खोलते हैं और 1 घंटा निकल जाता है</li>
+          <li>Deadline से पहले रात भर जागना पड़ता है — और फिर guilt</li>
+          <li>पता है क्या करना है… पर शुरू ही नहीं हो पाता</li>
+        </ul>
+      </div>
+      <div class="card">
+        <p style="font-size:1.25rem;font-weight:700">"ये आपकी laziness नहीं है।"</p>
+        <p class="muted" style="margin-top:10px">आपका phone दुनिया के सबसे smart engineers ने इस तरह design किया है कि आप उसे छोड़ न पाएँ। आप एक unfair लड़ाई लड़ रहे हैं — <b>बिना सही हथियार के।</b></p>
+        <span class="psy-inline">🧠 Blame shift: गलती user की नहीं → defensiveness कम, openness ज़्यादा</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     06. AGITATE — Cost of inaction (Loss Aversion)
+================================================================= -->
+<section class="soft" id="s06" data-stage="PAIN" data-name="Agitate (Cost of Inaction)">
+  <div class="wrap">
+    <div class="psy-note">
+      <div class="psy-head"><span class="psy-num">#06</span><span class="psy-title">Agitate / Cost of Inaction</span><span class="psy-tag">PAS — Agitate</span><span class="psy-tag">Loss Aversion</span><span class="psy-tag">Concrete Numbers</span></div>
+      <dl>
+        <dt>क्या करता है</dt><dd>दिखाता है कि problem को ऐसे ही छोड़ने की <b>असली कीमत</b> क्या है — समय, पैसा, मौके।</dd>
+        <dt>Psychology</dt><dd><b>Loss Aversion (Kahneman):</b> कुछ खोने का दर्द, उतना ही पाने की खुशी से लगभग 2 गुना ज़्यादा महसूस होता है। "कुछ न करना" भी एक cost है — ये दिखाना status quo bias तोड़ता है।</dd>
+        <dt>Pro tip</dt><dd>Math visitor के सामने करें (calculation दिखाएँ) — खुद का निकाला हुआ conclusion ज़्यादा convincing लगता है। डराएँ नहीं, सिर्फ सच दिखाएँ।</dd>
+      </dl>
+    </div>
+    <div class="grid g2" style="align-items:center">
+      <div class="cost-box">
+        <p class="muted">औसत इंसान distraction में रोज़ खोता है</p>
+        <div class="cost-num">2.5 घंटे</div>
+        <p>= हर साल <b>912 घंटे</b> = <b>38 पूरे दिन</b> 😳</p>
+        <span class="psy-inline">🧠 Reframing: "2.5 घंटे" छोटा लगता है, "38 दिन/साल" चुभता है</span>
+      </div>
+      <div>
+        <h2>अगर अगले 1 साल भी ऐसा ही चला तो…</h2>
+        <p class="muted">वो skill जो आप सीखना चाहते थे, वो side-project, वो promotion, वो exam rank — सब "कल से" पर टलता रहेगा। और सबसे बड़ा नुकसान? <b>खुद पर भरोसा</b> कम होता जाएगा।</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     07. SOLUTION INTRO — Relief / Hope
+================================================================= -->
+<section id="s07" data-stage="SOLUTION" data-name="Solution Reveal">
+  <div class="wrap center">
+    <div class="psy-note" style="text-align:left">
+      <div class="psy-head"><span class="psy-num">#07</span><span class="psy-title">Solution Reveal ("Meet the product")</span><span class="psy-tag">PAS — Solution</span><span class="psy-tag">Unique Mechanism</span><span class="psy-tag">Tension → Relief</span></div>
+      <dl>
+        <dt>क्या करता है</dt><dd>Pain के तुरंत बाद product को "रास्ता" बनाकर introduce करता है, और बताता है ये <b>बाकियों से अलग क्यों</b> काम करता है।</dd>
+        <dt>Psychology</dt><dd><b>Tension → Relief:</b> पिछले 2 sections ने tension बनाया, ये section राहत देता है — दिमाग उस राहत को product से जोड़ देता है। <b>Unique Mechanism:</b> "पहले कुछ काम क्यों नहीं किया" का logical जवाब — ताकि skeptical visitor को नई उम्मीद मिले।</dd>
+        <dt>Pro tip</dt><dd>अपने method को एक नाम दें (जैसे "3R Method") — नाम वाली चीज़ proprietary और याद रखने लायक लगती है।</dd>
+      </dl>
+    </div>
+    <span class="eyebrow">अच्छी खबर</span>
+    <h2>Introducing FocusLab — <span class="hl">3R Method</span></h2>
+    <p class="lead muted">बाकी apps सिर्फ phone block करते हैं (और आप उन्हें 2 दिन में uninstall कर देते हैं)। FocusLab आपकी <b>आदत की जड़</b> पर काम करता है: <b>Reset</b> → <b>Rewire</b> → <b>Reinforce</b>. Willpower की ज़रूरत ही नहीं पड़ती।</p>
+  </div>
+</section>
+
+<!-- ================================================================
+     08. BEFORE / AFTER — Contrast
+================================================================= -->
+<section class="soft" id="s08" data-stage="SOLUTION" data-name="Before / After">
+  <div class="wrap">
+    <div class="psy-note">
+      <div class="psy-head"><span class="psy-num">#08</span><span class="psy-title">Before / After</span><span class="psy-tag">Contrast Principle</span><span class="psy-tag">Future Pacing</span></div>
+      <dl>
+        <dt>क्या करता है</dt><dd>आज की ज़िंदगी vs product के बाद की ज़िंदगी — side-by-side।</dd>
+        <dt>Psychology</dt><dd><b>Contrast Principle:</b> दो चीज़ें साथ में दिखें तो फर्क बड़ा लगता है। <b>Future Pacing:</b> visitor खुद को "After" वाली ज़िंदगी में imagine करता है — imagined experience को दिमाग आधा real मान लेता है, desire बढ़ती है।</dd>
+        <dt>Pro tip</dt><dd>"After" में emotional result लिखें (शांति, confidence), सिर्फ functional नहीं।</dd>
+      </dl>
+    </div>
+    <h2 class="center" style="margin-bottom:30px">30 दिन का फर्क</h2>
+    <div class="ba">
+      <div class="before"><h3>❌ अभी (Before)</h3><ul><li>हर 6 मिनट में phone check</li><li>काम अधूरा, दिमाग थका हुआ</li><li>रात को guilt और anxiety</li><li>"कल से पक्का" वाला loop</li></ul></div>
+      <div class="after"><h3>✅ 30 दिन बाद (After)</h3><ul><li>रोज़ 2 घंटे बिना रुकावट deep work</li><li>शाम तक important काम खत्म</li><li>Free time बिना guilt के enjoy</li><li>खुद पर वापस भरोसा</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     09. BENEFITS — WIIFM
+================================================================= -->
+<section id="s09" data-stage="DESIRE" data-name="Benefits (not Features)">
+  <div class="wrap">
+    <div class="psy-note">
+      <div class="psy-head"><span class="psy-num">#09</span><span class="psy-title">Benefits Grid</span><span class="psy-tag">WIIFM</span><span class="psy-tag">Benefits &gt; Features</span><span class="psy-tag">Chunking</span></div>
+      <dl>
+        <dt>क्या करता है</dt><dd>Product के <b>results</b> बताता है — "इससे मेरी life में क्या बदलेगा?"</dd>
+        <dt>Psychology</dt><dd><b>WIIFM (What's In It For Me):</b> लोग drill नहीं, दीवार में छेद खरीदते हैं। <b>Chunking:</b> 6 छोटे cards, हर एक में icon + 1 headline + 1 line — scan करने में आसान (लोग पढ़ते नहीं, scan करते हैं)।</dd>
+        <dt>Formula</dt><dd>Feature → "जिसका मतलब है…" → Benefit. उदाहरण: "Smart timer" → जिसका मतलब → "आपको याद नहीं रखना पड़ता कब break लेना है"।</dd>
+      </dl>
+    </div>
+    <div class="center"><span class="eyebrow">आपको क्या मिलेगा</span><h2>सिर्फ productivity नहीं — पूरी ज़िंदगी पर कंट्रोल</h2></div>
+    <div class="grid g3" style="margin-top:34px">
+      <div class="card reveal"><h3>⏱️ हर दिन 2+ घंटे वापस</h3><p class="muted">वो समय जो scroll में जाता था, अब आपके goals में जाएगा।</p></div>
+      <div class="card reveal"><h3>🧘 शांत, साफ़ दिमाग</h3><p class="muted">कम notifications = कम anxiety। दिन के अंत में थकान नहीं।</p></div>
+      <div class="card reveal"><h3>🚀 काम दोगुनी speed से</h3><p class="muted">एक घंटे deep focus = 3 घंटे का distracted काम।</p></div>
+      <div class="card reveal"><h3>🎓 बेहतर marks / reviews</h3><p class="muted">Students और professionals दोनों के लिए measurable results।</p></div>
+      <div class="card reveal"><h3>😴 बेहतर नींद</h3><p class="muted">रात का scrolling कम, नींद की quality बेहतर।</p></div>
+      <div class="card reveal"><h3>💪 Self-trust वापस</h3><p class="muted">जो सोचा, वो किया — ये feeling सब बदल देती है।</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     10. HOW IT WORKS — 3 Steps
+================================================================= -->
+<section class="soft" id="s10" data-stage="DESIRE" data-name="How It Works (3 Steps)">
+  <div class="wrap">
+    <div class="psy-note">
+      <div class="psy-head"><span class="psy-num">#10</span><span class="psy-title">How It Works — 3 Steps</span><span class="psy-tag">Cognitive Ease</span><span class="psy-tag">Rule of 3</span><span class="psy-tag">Self-Efficacy</span></div>
+      <dl>
+        <dt>क्या करता है</dt><dd>Process को 3 आसान steps में तोड़कर दिखाता है कि शुरू करना कितना simple है।</dd>
+        <dt>Psychology</dt><dd><b>Cognitive Ease:</b> जो चीज़ समझने में आसान लगे, दिमाग उसे सच और safe मानता है। <b>Rule of 3:</b> 3 items याद रखने में सबसे आसान। <b>Self-Efficacy:</b> "मैं ये कर सकता हूँ" — confusion = "No", clarity = "Yes"।</dd>
+        <dt>Pro tip</dt><dd>Step 1 को सबसे छोटा बनाएँ ("2 मिनट में signup") — पहला कदम जितना छोटा, शुरुआत की संभावना उतनी ज़्यादा।</dd>
+      </dl>
+    </div>
+    <div class="center"><span class="eyebrow">कैसे काम करता है</span><h2>सिर्फ 3 steps. रोज़ 15 मिनट.</h2></div>
+    <div class="grid g3" style="margin-top:34px">
+      <div class="card reveal"><div class="step-num">1</div><h3>Reset (Day 1–7)</h3><p class="muted">2-min quiz से अपना "distraction profile" जानें। App आपके triggers पहचानता है।</p></div>
+      <div class="card reveal"><div class="step-num">2</div><h3>Rewire (Day 8–21)</h3><p class="muted">रोज़ 15-min guided focus sessions जो धीरे-धीरे आपकी attention span बढ़ाते हैं।</p></div>
+      <div class="card reveal"><div class="step-num">3</div><h3>Reinforce (Day 22–30)</h3><p class="muted">Streaks, weekly reviews और community से नई आदत पक्की हो जाती है।</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     11. FEATURES — Rational justification
+================================================================= -->
+<section id="s11" data-stage="DESIRE" data-name="Features (Logic)">
+  <div class="wrap">
+    <div class="psy-note">
+      <div class="psy-head"><span class="psy-num">#11</span><span class="psy-title">Features / What's Inside</span><span class="psy-tag">Emotion buys, Logic justifies</span><span class="psy-tag">Tangibility</span></div>
+      <dl>
+        <dt>क्या करता है</dt><dd>Exactly क्या-क्या मिलेगा, उसकी साफ़ list (modules, tools, access)।</dd>
+        <dt>Psychology</dt><dd><b>Post-purchase rationalization:</b> लोग emotion से खरीदते हैं पर खुद को (और घरवालों को) logic से justify करते हैं — ये section वो logic देता है। <b>Tangibility:</b> digital product को "चीज़ों" में बदलकर दिखाना value real बनाता है।</dd>
+        <dt>Pro tip</dt><dd>Features benefits के <b>बाद</b> रखें, पहले नहीं। हर feature के साथ एक छोटा "→ ताकि…" जोड़ें।</dd>
+      </dl>
+    </div>
+    <div class="grid g2" style="align-items:center">
+      <div>
+        <span class="eyebrow">अंदर क्या है</span>
+        <h2>सब कुछ जो आपको चाहिए, एक जगह</h2>
+        <p class="muted">कोई extra tool या subscription की ज़रूरत नहीं।</p>
+      </div>
+      <div class="grid g2">
+        <div class="card"><b>📚 30 Daily Lessons</b><p class="muted" style="font-size:.9rem">5-min videos → ताकि रोज़ बिना boredom सीखें</p></div>
+        <div class="card"><b>🎧 Focus Soundscapes</b><p class="muted" style="font-size:.9rem">40+ tracks → ताकि तुरंत zone में आएँ</p></div>
+        <div class="card"><b>📊 Progress Dashboard</b><p class="muted" style="font-size:.9rem">Daily score → ताकि improvement दिखे</p></div>
+        <div class="card"><b>👥 Private Community</b><p class="muted" style="font-size:.9rem">Accountability → ताकि बीच में न छोड़ें</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     12. STATS — Specific numbers
+================================================================= -->
+<section class="dark" id="s12" data-stage="PROOF" data-name="Results in Numbers">
+  <div class="wrap">
+    <div class="psy-note">
+      <div class="psy-head"><span class="psy-num">#12</span><span class="psy-title">Results in Numbers</span><span class="psy-tag">Specificity Bias</span><span class="psy-tag">Social Proof (Scale)</span></div>
+      <dl>
+        <dt>क्या करता है</dt><dd>बड़े, exact numbers से results prove करता है।</dd>
+        <dt>Psychology</dt><dd><b>Specificity:</b> "87%" round "90%" से ज़्यादा believable है — लगता है असली data है। Numbers count-up animation से आते हैं → <b>attention capture</b> (motion पर आँख रुकती है)।</dd>
+        <dt>Pro tip</dt><dd>हर number का source/तरीका footnote में दें ("2,300 users का internal survey, 2026")। Dark background section page की rhythm तोड़ता है ताकि visitor फिर से alert हो।</dd>
+      </dl>
+    </div>
+    <div class="grid g4 center">
+      <div><div class="stat" data-count="12400" data-suffix="+">0</div><p class="muted">Active users</p></div>
+      <div><div class="stat" data-count="87" data-suffix="%">0</div><p class="muted">ने 30 दिन में focus बेहतर पाया*</p></div>
+      <div><div class="stat" data-count="63" data-suffix="%">0</div><p class="muted">कम phone pickups</p></div>
+      <div><div class="stat" data-count="4.9" data-suffix="/5" data-dec="1">0</div><p class="muted">Average rating</p></div>
+    </div>
+    <p class="muted center" style="font-size:.78rem;margin-top:24px">*उदाहरण data — अपने असली, verifiable numbers और उनका source यहाँ लिखें।</p>
+  </div>
+</section>
+
+<!-- ================================================================
+     13. DEMO VIDEO — Seeing is believing
+================================================================= -->
+<section id="s13" data-stage="PROOF" data-name="Demo Video">
+  <div class="wrap">
+    <div class="psy-note">
+      <div class="psy-head"><span class="psy-num">#13</span><span class="psy-title">Demo / Explainer Video</span><span class="psy-tag">Seeing is Believing</span><span class="psy-tag">Mere Exposure</span><span class="psy-tag">Curiosity Gap</span></div>
+      <dl>
+        <dt>क्या करता है</dt><dd>Product को action में दिखाता है — text से ज़्यादा जल्दी समझ आता है।</dd>
+        <dt>Psychology</dt><dd><b>Visual proof:</b> दिमाग images को text से कई गुना तेज़ process करता है। <b>Mere Exposure:</b> founder का चेहरा/आवाज़ देखकर familiarity → trust। <b>Curiosity Gap:</b> "2 min" लिखा होना छोटा commitment लगता है।</dd>
+        <dt>Pro tip</dt><dd>Video 60–120 sec रखें, पहले 5 सेकंड में hook। Subtitles ज़रूर (ज़्यादातर लोग mute पर देखते हैं)।</dd>
+      </dl>
+    </div>
+    <div class="center" style="margin-bottom:26px"><span class="eyebrow">खुद देखिए</span><h2>2 मिनट में देखें FocusLab कैसे काम करता है</h2></div>
+    <div class="demo" id="demoBox" role="button" tabindex="0" aria-label="Demo video चलाएँ">
+      <div class="play">▶</div>
+      <span class="dur">2:04</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     14. TESTIMONIALS — Social Proof
+================================================================= -->
+<section class="soft" id="s14" data-stage="PROOF" data-name="Testimonials">
+  <div class="wrap">
+    <div class="psy-note">
+      <div class="psy-head"><span class="psy-num">#14</span><span class="psy-title">Testimonials</span><span class="psy-tag">Social Proof</span><span class="psy-tag">Similarity / Liking</span><span class="psy-tag">Objection-busting</span></div>
+      <dl>
+        <dt>क्या करता है</dt><dd>असली customers की बातें — company से ज़्यादा भरोसा customer की बात पर होता है।</dd>
+        <dt>Psychology</dt><dd><b>Social Proof (Cialdini):</b> uncertainty में हम दूसरों को देखकर decide करते हैं। <b>Similarity:</b> testimonial देने वाला visitor जैसा हो (student, freelancer, job वाला) तो असर कई गुना। हर testimonial एक अलग <b>objection</b> तोड़ता है ("मेरे पास time नहीं", "मैंने सब try किया है")।</dd>
+        <dt>Pro tip</dt><dd>Photo + पूरा नाम + role + specific result। "Great product!" जैसे vague reviews बेकार हैं। सिर्फ असली, permission वाले testimonials use करें।</dd>
+      </dl>
+    </div>
+    <div class="center"><span class="eyebrow">Wall of Love</span><h2>12,400+ लोगों ने अपना focus वापस पाया</h2></div>
+    <div class="grid g3" style="margin-top:34px">
+      <div class="card t-card reveal"><span class="stars">★★★★★</span><p>"मैंने 4 focus apps try किए थे, सब 1 हफ्ते में छोड़ दिए। ये पहली चीज़ है जो 30 दिन चली। UPSC prep में रोज़ 3 घंटे extra मिल रहे हैं।"</p><div class="t-who"><div class="t-ava" style="background:#5b3df5">RS</div><div><b>Rahul S.</b><small>UPSC Aspirant, Delhi</small><span class="verified">✔ Verified purchase</span></div></div><span class="psy-inline">🧠 Objection तोड़ा: "मैंने सब try किया है"</span></div>
+      <div class="card t-card reveal"><span class="stars">★★★★★</span><p>"Job + 2 बच्चे… मुझे लगा time ही नहीं है। सिर्फ 15 मिनट रोज़ से शुरू किया। अब weekend पर अपना side business चला रही हूँ।"</p><div class="t-who"><div class="t-ava" style="background:#ff6a3d">AK</div><div><b>Anjali K.</b><small>HR Manager, Pune</small><span class="verified">✔ Verified purchase</span></div></div><span class="psy-inline">🧠 Objection तोड़ा: "मेरे पास time नहीं"</span></div>
+      <div class="card t-card reveal"><span class="stars">★★★★★</span><p>"Freelancer हूँ, distraction = सीधा पैसे का नुकसान। पहले महीने में ही 2 extra clients लिए। ₹1,999 का सबसे अच्छा investment।"</p><div class="t-who"><div class="t-ava" style="background:#16a34a">PM</div><div><b>Pranav M.</b><small>Freelance Designer, Jaipur</small><span class="verified">✔ Verified purchase</span></div></div><span class="psy-inline">🧠 Objection तोड़ा: "क्या पैसे वसूल है?"</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     15. CASE STUDY — Storytelling
+================================================================= -->
+<section id="s15" data-stage="PROOF" data-name="Case Study (Story)">
+  <div class="wrap">
+    <div class="psy-note">
+      <div class="psy-head"><span class="psy-num">#15</span><span class="psy-title">Deep Case Study</span><span class="psy-tag">Narrative Transportation</span><span class="psy-tag">Hero's Journey</span></div>
+      <dl>
+        <dt>क्या करता है</dt><dd>एक customer की पूरी कहानी: struggle → discovery → transformation, measurable results के साथ।</dd>
+        <dt>Psychology</dt><dd><b>Narrative Transportation:</b> कहानी में खोया हुआ दिमाग counter-arguments बनाना बंद कर देता है — facts से 20x ज़्यादा याद रहती है। Customer = Hero, आपका product = Guide।</dd>
+        <dt>Pro tip</dt><dd>Story structure: "पहले ऐसा था → फिर ये हुआ (turning point) → अब ऐसा है"। आखिर में 3 numbers से proof।</dd>
+      </dl>
+    </div>
+    <div class="case">
+      <div class="card" style="background:linear-gradient(135deg,#f2efff,#fff)">
+        <p class="big-quote">"मैं 3 बार exam में fail हुई थी। सब कहते थे मुझमें discipline नहीं है।"</p>
+        <p class="muted" style="margin-top:14px">— Neha J., CA Final student</p>
+      </div>
+      <div>
+        <span class="eyebrow">Case Study</span>
+        <h2>Neha ने 90 दिन में CA Final कैसे clear किया</h2>
+        <p class="muted"><b>पहले:</b> रोज़ 7 घंटे "पढ़ाई" पर असल में 2 घंटे भी नहीं — बाकी phone। <b>Turning point:</b> FocusLab के Reset quiz से पता चला उनका सबसे बड़ा trigger "study group WhatsApp" था। <b>अब:</b> रोज़ 4 घंटे pure deep work, और पहली attempt में… नहीं, <b>चौथी</b> attempt में clear — "पर इस बार confidence के साथ।"</p>
+        <div class="case-metrics"><div><b>4h</b>daily deep work</div><div><b>−71%</b>screen time</div><div><b>✓</b>CA Final cleared</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     16. FOUNDER STORY — Liking / Authenticity
+================================================================= -->
+<section class="soft" id="s16" data-stage="TRUST" data-name="Founder Story">
+  <div class="wrap">
+    <div class="psy-note">
+      <div class="psy-head"><span class="psy-num">#16</span><span class="psy-title">Founder / "Why I Built This"</span><span class="psy-tag">Liking</span><span class="psy-tag">Pratfall Effect</span><span class="psy-tag">Authority</span></div>
+      <dl>
+        <dt>क्या करता है</dt><dd>Product के पीछे का इंसान दिखाता है — faceless company से इंसान पर भरोसा आसान।</dd>
+        <dt>Psychology</dt><dd><b>Liking (Cialdini):</b> जिसे हम पसंद करते हैं उससे खरीदते हैं। <b>Pratfall Effect:</b> अपनी कमज़ोरी/failure बताने से आप ज़्यादा human और trustworthy लगते हैं। Credentials (research, experience) से <b>authority</b>।</dd>
+        <dt>Pro tip</dt><dd>Story छोटी रखें (4–6 lines)। Founder की photo लगाएँ — चेहरे attention खींचते हैं।</dd>
+      </dl>
+    </div>
+    <div class="grid g2" style="align-items:center">
+      <div class="card center" style="padding:40px">
+        <div class="t-ava" style="width:110px;height:110px;margin:0 auto 14px;background:linear-gradient(135deg,#5b3df5,#ff6a3d);font-size:2rem">AV</div>
+        <b>Aman Verma</b><p class="muted">Founder, FocusLab • Cognitive Science (M.Sc.)</p>
+      </div>
+      <div>
+        <span class="eyebrow">ये मैंने क्यों बनाया</span>
+        <h2>"मैं खुद दिन में 140 बार phone check करता था।"</h2>
+        <p class="muted">2021 में मेरी startup सिर्फ इसलिए डूब गई क्योंकि मैं focus नहीं कर पाता था। Shame महसूस हुआ। फिर मैंने 2 साल attention science पढ़ा, 300+ लोगों पर experiment किया, और जो काम किया वो सब FocusLab में डाल दिया। ये वो system है जो मुझे 5 साल पहले चाहिए था।</p>
+        <span class="psy-inline">🧠 Pratfall: "मेरी startup डूब गई" → vulnerability = trust</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     17. COMPARISON TABLE — Anchoring / Contrast
+================================================================= -->
+<section id="s17" data-stage="OFFER" data-name="Comparison Table">
+  <div class="wrap">
+    <div class="psy-note">
+      <div class="psy-head"><span class="psy-num">#17</span><span class="psy-title">Comparison vs Alternatives</span><span class="psy-tag">Contrast</span><span class="psy-tag">Anchoring</span><span class="psy-tag">Category of One</span></div>
+      <dl>
+        <dt>क्या करता है</dt><dd>Visitor के दिमाग में जो alternatives हैं (कुछ न करना, free apps, coaching) — उनसे सीधा comparison।</dd>
+        <dt>Psychology</dt><dd>Visitor वैसे भी compare करेगा (शायद दूसरे tab में) — बेहतर है आप frame control करें। ₹15,000 की coaching दिखाने से ₹1,999 <b>सस्ता लगता है (Anchoring)</b>। ✓/✗ visual instantly scan होता है।</dd>
+        <dt>Pro tip</dt><dd>Competitors के नाम लेने के बजाय categories रखें ("Free blocker apps") — honest और legally safe। अपना column highlight करें।</dd>
+      </dl>
+    </div>
+    <div class="center" style="margin-bottom:28px"><span class="eyebrow">Compare करें</span><h2>आपके पास options क्या हैं?</h2></div>
+    <div class="table-scroll">
+      <table class="compare">
+        <thead><tr><th></th><th>कुछ न करना</th><th>Free blocker apps</th><th>1:1 Coaching</th><th class="us">FocusLab</th></tr></thead>
+        <tbody>
+          <tr><td>आदत की जड़ पर काम</td><td class="n">✗</td><td class="n">✗</td><td class="y">✓</td><td class="us y">✓</td></tr>
+          <tr><td>Daily guided plan</td><td class="n">✗</td><td class="n">✗</td><td class="y">✓</td><td class="us y">✓</td></tr>
+          <tr><td>Community + accountability</td><td class="n">✗</td><td class="n">✗</td><td class="n">✗</td><td class="us y">✓</td></tr>
+          <tr><td>Results टिकते हैं</td><td class="n">✗</td><td class="n">✗ (2 हफ्ते)</td><td class="y">✓</td><td class="us y">✓</td></tr>
+          <tr><td>Cost</td><td>₹0 (पर रोज़ 2.5h का नुकसान)</td><td>₹0</td><td>₹15,000+</td><td class="us">₹1,999 one-time</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     18. WHO IS IT FOR / NOT FOR — Self-selection
+================================================================= -->
+<section class="soft" id="s18" data-stage="OFFER" data-name="Who It's For / Not For">
+  <div class="wrap">
+    <div class="psy-note">
+      <div class="psy-head"><span class="psy-num">#18</span><span class="psy-title">Who It's For / Not For</span><span class="psy-tag">Self-Identification</span><span class="psy-tag">Reverse Psychology</span><span class="psy-tag">Exclusivity</span></div>
+      <dl>
+        <dt>क्या करता है</dt><dd>साफ़ बताता है ये किसके लिए है और किसके लिए <b>नहीं</b>।</dd>
+        <dt>Psychology</dt><dd><b>Self-Identification:</b> visitor list में खुद को ढूँढता है → "ये मेरे लिए बना है"। <b>Reverse Psychology / Exclusivity:</b> "हर किसी के लिए नहीं" बोलने से honest लगता है और सही लोग और ज़्यादा चाहते हैं। Refunds भी कम होते हैं।</dd>
+        <dt>Pro tip</dt><dd>"Not for" list में वो लोग रखें जिन्हें सच में फायदा नहीं होगा — ईमानदारी conversion बढ़ाती है।</dd>
+      </dl>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h3>✅ ये आपके लिए है अगर…</h3><ul class="fit yes"><li>आप student, creator या professional हैं जिनका काम focus माँगता है</li><li>आप रोज़ 15 मिनट देने को तैयार हैं</li><li>आपने apps try किए पर result नहीं टिका</li><li>आप long-term बदलाव चाहते हैं, quick hack नहीं</li></ul></div>
+      <div class="card"><h3>🚫 ये आपके लिए नहीं है अगर…</h3><ul class="fit no"><li>आप magic pill ढूँढ रहे हैं जो बिना कुछ किए काम करे</li><li>आप 30 दिन commit नहीं कर सकते</li><li>आपको लगता है आपका focus पहले से perfect है</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     19. VALUE STACK + BONUSES — Reciprocity / Perceived value
+================================================================= -->
+<section id="s19" data-stage="OFFER" data-name="Value Stack + Bonuses">
+  <div class="wrap" style="max-width:820px">
+    <div class="psy-note">
+      <div class="psy-head"><span class="psy-num">#19</span><span class="psy-title">Value Stack + Bonuses</span><span class="psy-tag">Perceived Value</span><span class="psy-tag">Reciprocity</span><span class="psy-tag">Anchoring</span></div>
+      <dl>
+        <dt>क्या करता है</dt><dd>सब कुछ जो मिलेगा उसकी list, हर item की individual value के साथ — total value vs असली price।</dd>
+        <dt>Psychology</dt><dd><b>Anchoring:</b> पहले ₹14,400 का total दिखता है, फिर ₹1,999 — price छोटा लगने लगता है। <b>Reciprocity:</b> Free bonuses = "इन्होंने इतना दिया" → बदले में कुछ करने का मन। Bonuses अक्सर main product से ज़्यादा "push" देते हैं।</dd>
+        <dt>Pro tip</dt><dd>हर bonus किसी objection को solve करे (जैसे "समय नहीं" → "Quick-Start Guide")। Values realistic रखें — inflated numbers उल्टा असर करते हैं।</dd>
+      </dl>
+    </div>
+    <div class="center"><span class="eyebrow">आज join करने पर</span><h2>आपको मिलता है पूरा Focus Toolkit</h2></div>
+    <div class="card" style="margin-top:28px">
+      <div class="stack-row"><span>📚 FocusLab 30-Day Core Program</span><s>₹7,999</s></div>
+      <div class="stack-row"><span>🎧 40+ Focus Soundscapes (lifetime)</span><s>₹1,499</s></div>
+      <div class="stack-row"><span>👥 Private Community Access</span><s>₹2,400</s></div>
+      <div class="stack-row"><span><span class="tag-bonus">BONUS 1</span>Exam/Deadline Sprint Planner</span><s>₹999</s></div>
+      <div class="stack-row"><span><span class="tag-bonus">BONUS 2</span>Digital Detox Weekend Guide</span><s>₹699</s></div>
+      <div class="stack-row"><span><span class="tag-bonus">BONUS 3</span>Live Monthly Q&amp;A with Aman</span><s>₹804</s></div>
+      <div class="stack-total"><span>Total Value</span><s style="color:var(--bad)">₹14,400</s></div>
+      <div class="stack-total" style="color:var(--ok)"><span>आज आपकी Price</span><span>सिर्फ ₹1,999</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     20. PRICING — Decoy, Anchoring, Charm pricing
+================================================================= -->
+<section class="soft" id="s20" data-stage="ACTION" data-name="Pricing (3 Tiers)">
+  <div class="wrap">
+    <div class="psy-note">
+      <div class="psy-head"><span class="psy-num">#20</span><span class="psy-title">Pricing Table</span><span class="psy-tag">Decoy Effect</span><span class="psy-tag">Center-Stage Effect</span><span class="psy-tag">Charm Pricing</span><span class="psy-tag">Price Reframing</span></div>
+      <dl>
+        <dt>क्या करता है</dt><dd>3 plans — लेकिन design ऐसा कि ज़्यादातर लोग बीच वाला (जो आप बेचना चाहते हैं) चुनें।</dd>
+        <dt>Psychology</dt><dd><b>Decoy Effect:</b> "Basic" जानबूझकर कमज़ोर है ताकि "Pro" का value obvious लगे। <b>Center-Stage:</b> लोग बीच वाला option चुनना पसंद करते हैं (safe लगता है)। <b>Charm Pricing:</b> ₹1,999 दिमाग में "₹1,000 कुछ" पढ़ा जाता है। <b>Reframing:</b> "₹67/दिन — एक chai से भी कम"। <b>Badge "Most Popular"</b> = social proof।</dd>
+        <dt>Pro tip</dt><dd>Premium plan (anchor) highest रखें — ये बिकने के लिए कम, Pro को सस्ता दिखाने के लिए ज़्यादा है। Payment icons + "Secure checkout" से last-moment डर कम करें।</dd>
+      </dl>
+    </div>
+    <div class="center"><span class="eyebrow">अपना plan चुनें</span><h2>आज ही शुरू करें — Early-bird price पर</h2><p class="muted">One-time payment. कोई subscription नहीं।</p></div>
+    <div class="grid g3" style="margin-top:44px;align-items:stretch">
+      <div class="card price-card">
+        <h3>Basic</h3><p class="muted">सिर्फ शुरुआत के लिए</p>
+        <div class="price">₹999</div><div class="per">one-time</div>
+        <ul><li>30-Day Core Program</li><li class="off">Focus Soundscapes</li><li class="off">Community Access</li><li class="off">3 Bonuses</li><li class="off">Live Q&amp;A</li></ul>
+        <a href="#" class="btn btn-ghost buy">Basic चुनें</a>
+        <span class="psy-inline">🧠 Decoy: ₹1,000 extra में Pro में 4x ज़्यादा</span>
+      </div>
+      <div class="card price-card popular">
+        <span class="ribbon">⭐ सबसे Popular — 78% यही चुनते हैं</span>
+        <h3>Pro</h3><p class="muted">पूरा transformation</p>
+        <div class="price"><s>₹3,299</s>₹1,999</div><div class="per"><span class="save-badge">40% बचत</span> • सिर्फ ₹67/दिन (एक chai से कम ☕)</div>
+        <ul><li>30-Day Core Program</li><li>40+ Focus Soundscapes</li><li>Private Community</li><li>सभी 3 Bonuses (₹2,502 value)</li><li>Live Monthly Q&amp;A</li></ul>
+        <a href="#" class="btn btn-pulse buy">Pro Access पाएँ →</a>
+        <p class="cta-sub">🔒 30-Day Money-Back Guarantee</p>
+      </div>
+      <div class="card price-card">
+        <h3>Elite</h3><p class="muted">Personal guidance के साथ</p>
+        <div class="price">₹7,999</div><div class="per">one-time</div>
+        <ul><li>Pro की सारी चीज़ें</li><li>2× 1:1 Coaching Calls</li><li>Personal Focus Audit</li><li>Priority WhatsApp Support</li><li>Lifetime updates</li></ul>
+        <a href="#" class="btn btn-ghost buy">Elite चुनें</a>
+        <span class="psy-inline">🧠 Anchor: ये price Pro को सस्ता दिखाता है</span>
+      </div>
+    </div>
+    <p class="center pay-icons">🔒 256-bit Secure Checkout &nbsp;•&nbsp; UPI • Cards • NetBanking • EMI available</p>
+  </div>
+</section>
+
+<!-- ================================================================
+     21. GUARANTEE — Risk reversal
+================================================================= -->
+<section id="s21" data-stage="ACTION" data-name="Money-Back Guarantee">
+  <div class="wrap" style="max-width:900px">
+    <div class="psy-note">
+      <div class="psy-head"><span class="psy-num">#21</span><span class="psy-title">Guarantee / Risk Reversal</span><span class="psy-tag">Risk Reversal</span><span class="psy-tag">Loss Aversion (removal)</span><span class="psy-tag">Endowment Effect</span></div>
+      <dl>
+        <dt>क्या करता है</dt><dd>खरीदने का सारा risk buyer से हटाकर seller पर डाल देता है।</dd>
+        <dt>Psychology</dt><dd>सबसे बड़ा objection होता है "अगर काम नहीं किया तो पैसे डूब जाएँगे" (Loss Aversion)। Guarantee इसे खत्म करती है। <b>Endowment Effect:</b> एक बार product "अपना" हो गया तो लोग उसे लौटाना कम पसंद करते हैं — इसलिए refunds उम्मीद से कम आते हैं।</dd>
+        <dt>Pro tip</dt><dd>Guarantee को bold नाम दें ("No-Questions-Asked"), seal/badge visual लगाएँ, और pricing के ठीक पास रखें। Terms simple और सच्चे हों।</dd>
+      </dl>
+    </div>
+    <div class="guarantee">
+      <div class="seal"><div><b>30</b>DAY<br>GUARANTEE</div></div>
+      <div>
+        <h2 style="font-size:1.8rem">100% "No-Questions-Asked" Money-Back Guarantee</h2>
+        <p class="muted">Program 30 दिन पूरा use करें। अगर आपका focus बेहतर नहीं हुआ — या आपको बस पसंद नहीं आया — एक email भेजें, पूरा पैसा वापस। कोई सवाल नहीं, कोई drama नहीं। <b>सारा risk हमारा, आपका कुछ नहीं।</b></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     22. COUNTDOWN + LIMITED SEATS — Urgency / Scarcity
+================================================================= -->
+<section class="dark center" id="s22" data-stage="ACTION" data-name="Countdown + Scarcity">
+  <div class="wrap">
+    <div class="psy-note" style="text-align:left">
+      <div class="psy-head"><span class="psy-num">#22</span><span class="psy-title">Countdown + Limited Seats</span><span class="psy-tag">Urgency</span><span class="psy-tag">Scarcity</span><span class="psy-tag">FOMO</span></div>
+      <dl>
+        <dt>क्या करता है</dt><dd>"बाद में देखूँगा" (procrastination) को रोकता है — अभी decide करने का कारण देता है।</dd>
+        <dt>Psychology</dt><dd><b>Urgency:</b> deadline के बिना decision हमेशा टलता है, और टला हुआ decision = lost sale। <b>Scarcity + FOMO:</b> सीमित seats → "कहीं छूट न जाए"। Progress bar (seats भरती हुई) = <b>social proof + scarcity</b> एक साथ।</dd>
+        <dt>⚠️ Ethics</dt><dd>सिर्फ <b>असली</b> deadline / limit। Evergreen fake timers detect हो जाते हैं, trust और brand दोनों बर्बाद। असली कारण बताएँ (जैसे "community batch में सिर्फ 500 seats ताकि Q&amp;A personal रहे")।</dd>
+      </dl>
+    </div>
+    <span class="eyebrow" style="color:#ffd24a">⏳ Early-bird price खत्म होने में</span>
+    <h2>40% OFF सिर्फ इस batch के लिए</h2>
+    <div class="countdown" id="countdown">
+      <div><b id="cd-d">00</b><small>दिन</small></div>
+      <div><b id="cd-h">00</b><small>घंटे</small></div>
+      <div><b id="cd-m">00</b><small>मिनट</small></div>
+      <div><b id="cd-s">00</b><small>सेकंड</small></div>
+    </div>
+    <div class="seats">
+      <p style="display:flex;justify-content:space-between;font-size:.9rem"><span>Batch seats भर चुकीं</span><b>412 / 500</b></p>
+      <div class="bar"><i style="width:82%"></i></div>
+      <p class="muted" style="font-size:.85rem;margin-top:8px">Community छोटी रखने के लिए हर batch में सिर्फ 500 seats।</p>
+    </div>
+    <a href="#s20" class="btn btn-pulse" style="margin-top:26px">मेरी Seat Reserve करें →</a>
+  </div>
+</section>
+
+<!-- ================================================================
+     23. FAQ — Objection handling
+================================================================= -->
+<section class="soft" id="s23" data-stage="OBJECTIONS" data-name="FAQ (Objection Handling)">
+  <div class="wrap">
+    <div class="psy-note">
+      <div class="psy-head"><span class="psy-num">#23</span><span class="psy-title">FAQ</span><span class="psy-tag">Objection Handling</span><span class="psy-tag">Uncertainty Reduction</span></div>
+      <dl>
+        <dt>क्या करता है</dt><dd>खरीदने से ठीक पहले के बचे हुए doubts का जवाब देता है।</dd>
+        <dt>Psychology</dt><dd>हर बिना-जवाब वाला सवाल एक "No" है। <b>Uncertainty Reduction:</b> confused mind कभी नहीं खरीदता। FAQ असल में <b>sales copy</b> है, सवाल-जवाब के रूप में — हर जवाब फिर से benefit/guarantee याद दिलाता है।</dd>
+        <dt>Pro tip</dt><dd>Support emails, DMs, sales calls से असली top-7 objections निकालें: Price, Time, "क्या ये मेरे लिए काम करेगा?", Trust, Technical, Refund, Access। Accordion रखें ताकि page लंबा न लगे।</dd>
+      </dl>
+    </div>
+    <div class="center"><span class="eyebrow">सवाल?</span><h2>अक्सर पूछे जाने वाले सवाल</h2></div>
+    <div class="faq">
+      <details open><summary>मेरे पास बहुत कम समय है, क्या ये फिर भी काम करेगा?</summary><p>हाँ — इसीलिए program सिर्फ 15 मिनट/दिन का है। ज़्यादातर users को पहले हफ्ते में ही रोज़ 1+ घंटा वापस मिलने लगता है, यानी ये समय लेता नहीं, देता है।</p></details>
+      <details><summary>मैंने पहले भी कई apps try किए, ये अलग कैसे है?</summary><p>Apps सिर्फ symptoms (phone) block करते हैं। 3R Method आदत की जड़ (triggers और reward loop) पर काम करता है, इसलिए results टिकते हैं।</p></details>
+      <details><summary>अगर मुझे पसंद नहीं आया तो?</summary><p>30 दिन के अंदर एक email भेजें — पूरा refund, कोई सवाल नहीं। सारा risk हमारा है।</p></details>
+      <details><summary>Access कब और कितने समय के लिए मिलेगा?</summary><p>Payment के तुरंत बाद email पर login मिलता है। One-time payment, lifetime access।</p></details>
+      <details><summary>क्या ये students के लिए है या professionals के लिए?</summary><p>दोनों। Program में exam-prep और work-track दोनों के लिए अलग daily plans हैं।</p></details>
+      <details><summary>क्या EMI या UPI से payment कर सकते हैं?</summary><p>हाँ — UPI, सभी cards, NetBanking और 3/6 महीने की No-Cost EMI available है।</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     24. FINAL CTA — Recap + Two choices
+================================================================= -->
+<section class="final" id="s24" data-stage="ACTION" data-name="Final CTA (Two Paths)">
+  <div class="wrap">
+    <div class="psy-note">
+      <div class="psy-head"><span class="psy-num">#24</span><span class="psy-title">Final CTA + "Two Paths" Close</span><span class="psy-tag">Recency Effect</span><span class="psy-tag">Summary Close</span><span class="psy-tag">Choice Framing</span></div>
+      <dl>
+        <dt>क्या करता है</dt><dd>पूरे page का सार 1 line में + साफ़ final action। "दो रास्ते" दिखाकर decision आसान बनाता है।</dd>
+        <dt>Psychology</dt><dd><b>Serial Position / Recency:</b> आखिरी चीज़ सबसे ज़्यादा याद रहती है — इसलिए recap + guarantee यहाँ दोहराएँ। <b>Two-Paths Close:</b> "कुछ न करना" को भी एक choice (नुकसान वाली) बना देता है — loss aversion फिर से active।</dd>
+        <dt>Pro tip</dt><dd>Page पर CTA कम से कम 5–7 बार हो — हर बड़ा "aha" moment के बाद। Visitor जब भी ready हो, बटन सामने हो।</dd>
+      </dl>
+    </div>
+    <h2 style="font-size:clamp(1.9rem,4vw,3rem)">अब फैसला आपका है</h2>
+    <p class="lead" style="margin:12px auto 0">अगले 30 दिन तो वैसे भी गुज़र जाएँगे। सवाल ये है — वो किस तरह गुज़रेंगे?</p>
+    <div class="two-choice">
+      <div><b>🚪 रास्ता 1: कुछ मत करो</b><p style="opacity:.85;font-size:.95rem;margin-top:6px">वही scrolling, वही guilt, वही "कल से पक्का"। हर साल 38 दिन और खोते रहें।</p></div>
+      <div style="background:rgba(255,255,255,.2)"><b>🚀 रास्ता 2: FocusLab join करो</b><p style="opacity:.9;font-size:.95rem;margin-top:6px">रोज़ 15 मिनट, 30 दिन में deep focus — और पसंद न आए तो पूरा पैसा वापस।</p></div>
+    </div>
+    <div class="recap"><span>✓ 30-Day Program</span><span>✓ 3 Free Bonuses</span><span>✓ Lifetime Access</span><span>✓ 30-Day Guarantee</span></div>
+    <a href="#s20" class="btn btn-pulse">हाँ, मैं रास्ता 2 चुनता/चुनती हूँ →</a>
+    <p class="cta-sub">Early-bird price: ₹1,999 (₹3,299 नहीं) • Instant access</p>
+  </div>
+</section>
+
+<!-- ================================================================
+     25. P.S. SECTION — Skimmers
+================================================================= -->
+<section id="s25" data-stage="ACTION" data-name="P.S. (for Skimmers)">
+  <div class="wrap">
+    <div class="psy-note">
+      <div class="psy-head"><span class="psy-num">#25</span><span class="psy-title">P.S. Section</span><span class="psy-tag">Serial Position</span><span class="psy-tag">Skimmer Capture</span><span class="psy-tag">Personal Tone</span></div>
+      <dl>
+        <dt>क्या करता है</dt><dd>Letter-style personal note, जिसमें पूरे offer का सार दोबारा।</dd>
+        <dt>Psychology</dt><dd>बहुत से लोग सीधे नीचे scroll करके "end" पढ़ते हैं — copywriting research में P.S. सबसे ज़्यादा पढ़े जाने वाले हिस्सों में है। Personal signature = 1-to-1 बातचीत का feel (<b>Liking</b>)।</dd>
+        <dt>Pro tip</dt><dd>P.S. = main offer + guarantee. P.P.S. = urgency/deadline reminder.</dd>
+      </dl>
+    </div>
+    <div class="ps">
+      <p>मिलते हैं अंदर,</p>
+      <p class="sign">Aman</p>
+      <p><b>P.S.</b> अगर आप सीधे नीचे आ गए हैं (मैं भी ऐसा करता हूँ 😄): FocusLab एक 30-दिन का system है जो रोज़ सिर्फ 15 मिनट में आपकी distraction की आदत rewire करता है। ₹1,999 one-time, 3 bonuses के साथ, और 30-day full refund guarantee — यानी आपका risk zero है।</p>
+      <p><b>P.P.S.</b> Early-bird 40% discount और इस batch की seats सीमित हैं। <a href="#s20" style="color:var(--brand);font-weight:700">अपनी seat अभी पक्की करें →</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     26. FOOTER — Legitimacy
+================================================================= -->
+<footer id="s26" data-stage="TRUST" data-name="Footer (Legitimacy)">
+  <div class="wrap">
+    <div class="psy-note">
+      <div class="psy-head"><span class="psy-num">#26</span><span class="psy-title">Footer</span><span class="psy-tag">Legitimacy Signals</span><span class="psy-tag">Compliance</span></div>
+      <dl>
+        <dt>क्या करता है</dt><dd>Contact, policies, address, disclaimer — "ये असली business है" का आखिरी proof।</dd>
+        <dt>Psychology</dt><dd>Skeptical buyers footer check करते हैं। Address, support email, refund policy दिखने से <b>trust</b> बढ़ता है। Results disclaimer ईमानदारी दिखाता है (और ads platforms के लिए ज़रूरी है)।</dd>
+        <dt>Pro tip</dt><dd>Privacy Policy, Terms, Refund Policy हमेशा रखें — Meta/Google ads approval के लिए भी ज़रूरी।</dd>
+      </dl>
+    </div>
+    <div class="grid">
+      <div><a href="#" class="logo" style="color:#fff">Focus<span>Lab</span></a><p style="margin-top:10px">Science-backed focus training. Made with ❤️ in India.</p><p>📧 support@example.com</p></div>
+      <div><b style="color:#fff">Links</b><a href="#s10">How it works</a><a href="#s20">Pricing</a><a href="#s23">FAQ</a></div>
+      <div><b style="color:#fff">Legal</b><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Refund Policy</a></div>
+    </div>
+    <p class="disclaimer">Disclaimer: Results व्यक्ति के हिसाब से अलग हो सकते हैं। यह page एक template है — सभी नाम, testimonials, logos और numbers उदाहरण (placeholder) हैं; live करने से पहले इन्हें अपने असली और verifiable data से बदलें। © 2026 FocusLab.</p>
+  </div>
+</footer>
+
+<!-- ================================================================
+     27. STICKY MOBILE/SCROLL CTA BAR — Always-available action
+================================================================= -->
+<div class="sticky-cta" id="stickyCta" data-stage="ACTION" data-name="Sticky Bottom CTA (widget)">
+  <div class="sc-text"><b>FocusLab Pro — ₹1,999</b> <s class="muted">₹3,299</s><br><span class="muted">🔒 30-day guarantee</span></div>
+  <a href="#s20" class="btn">Join करें →</a>
+</div>
+
+<!-- ================================================================
+     28. LIVE SOCIAL-PROOF TOAST — "X ने अभी खरीदा"
+================================================================= -->
+<div class="toast" id="toast" aria-live="polite">
+  <div class="t-ava" style="background:#16a34a" id="toastAva">S</div>
+  <div><b id="toastName">Sneha (Lucknow)</b> ने अभी <b>Pro plan</b> join किया<br><small class="muted" id="toastTime">2 मिनट पहले</small></div>
+</div>
+
+<!-- ================================================================
+     29. EXIT-INTENT POPUP — Last chance / Lead capture
+================================================================= -->
+<div class="modal-bg" id="exitModal" role="dialog" aria-modal="true" aria-labelledby="exitTitle">
+  <div class="modal">
+    <button class="x" id="exitClose" aria-label="Close">×</button>
+    <div style="font-size:2.6rem">🎁</div>
+    <h2 id="exitTitle" style="font-size:1.6rem">रुकिए! जाने से पहले ये free लीजिए</h2>
+    <p class="muted">"7-Day Focus Kickstart" PDF — आज से ही 30 मिनट ज़्यादा focus. बिल्कुल free.</p>
+    <form id="exitForm"><input type="email" placeholder="आपका email" required aria-label="Email"><button class="btn" style="width:100%" type="submit">Free Guide भेजें →</button></form>
+    <button class="no-thanks" id="noThanks">नहीं, मुझे distracted ही रहना है</button>
+  </div>
+</div>
+
+<!-- Widget notes (#27–#29) — ये page के fixed elements हैं, इसलिए इनके notes अलग से यहाँ -->
+<section class="soft" id="widgets" data-stage="ACTION" data-name="JS Widgets: Sticky CTA, Toast, Exit Popup" style="padding:50px 0 140px">
+  <div class="wrap">
+    <div class="psy-note">
+      <div class="psy-head"><span class="psy-num">#27</span><span class="psy-title">Sticky Bottom CTA (scroll के बाद दिखता है)</span><span class="psy-tag">Reduced Friction</span><span class="psy-tag">Availability</span></div>
+      <dl><dt>क्या करता है</dt><dd>Hero पार करने के बाद नीचे fixed bar — price + guarantee + बटन हमेशा एक tap दूर।</dd>
+      <dt>Psychology</dt><dd>Decision का moment कभी भी आ सकता है; उस वक्त बटन ढूँढना पड़ा तो impulse खत्म। Mobile पर खास तौर पर ज़रूरी (thumb zone)।</dd></dl>
+    </div>
+    <div class="psy-note">
+      <div class="psy-head"><span class="psy-num">#28</span><span class="psy-title">Live Purchase Toast ("Sneha ने अभी join किया")</span><span class="psy-tag">Real-time Social Proof</span><span class="psy-tag">Bandwagon</span></div>
+      <dl><dt>क्या करता है</dt><dd>नीचे-बाएँ छोटा popup जो हाल की purchases दिखाता है।</dd>
+      <dt>Psychology</dt><dd>"अभी लोग खरीद रहे हैं" = product active और popular है। Similarity: अपने शहर का नाम दिखे तो असर ज़्यादा।</dd>
+      <dt>⚠️ Ethics</dt><dd>इसे <b>सिर्फ असली purchase data</b> से चलाएँ (backend/API से)। Template में demo data है — live पर fake नाम दिखाना misleading है और trust/law दोनों के खिलाफ।</dd></dl>
+    </div>
+    <div class="psy-note">
+      <div class="psy-head"><span class="psy-num">#29</span><span class="psy-title">Exit-Intent Popup</span><span class="psy-tag">Loss Aversion</span><span class="psy-tag">Reciprocity</span><span class="psy-tag">Foot-in-the-Door</span></div>
+      <dl><dt>क्या करता है</dt><dd>जब mouse page के ऊपर (tab बंद करने) की तरफ जाता है, एक free lead magnet offer करता है। (Demo के लिए यहाँ से भी खोल सकते हैं: <button class="tool-btn" id="demoExit">Popup दिखाएँ</button>)</dd>
+      <dt>Psychology</dt><dd>जो visitor अभी नहीं खरीद रहा, उसे <b>छोटा yes</b> (email) दिलवाएँ — <b>Foot-in-the-Door:</b> छोटा commitment बाद में बड़े commitment को आसान बनाता है। Free gift = <b>Reciprocity</b>। Email list से बाद में follow-up sales।</dd>
+      <dt>Pro tip</dt><dd>Session में सिर्फ 1 बार दिखाएँ। "नहीं, मुझे distracted रहना है" जैसी <b>confirmshaming</b> line testing में असरदार होती है पर कई audiences को manipulative लगती है — अपने brand tone के हिसाब से neutral "No thanks" भी रख सकते हैं।</dd></dl>
+    </div>
+    <div class="psy-note">
+      <div class="psy-head"><span class="psy-num">★</span><span class="psy-title">Bonus: Micro-interactions</span><span class="psy-tag">Attention</span><span class="psy-tag">Perceived Quality</span></div>
+      <dl><dt>Pulse बटन</dt><dd>Main CTA धीरे-धीरे pulse करता है — peripheral vision motion पकड़ता है (कम use करें, हर बटन पर नहीं)।</dd>
+      <dt>Scroll reveal</dt><dd>Cards scroll पर fade-in होते हैं — page "ज़िंदा" और premium लगता है (Aesthetic-Usability Effect: सुंदर चीज़ को लोग ज़्यादा usable/trustworthy मानते हैं)।</dd>
+      <dt>Count-up numbers</dt><dd>Stats 0 से गिनते हुए आते हैं — motion = attention, और बड़े number का "impact" feel होता है।</dd></dl>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Psychology notes toggle (button + "N" key) ---------- */
+  const body = document.body, tBtn = document.getElementById("toggleNotes");
+  function setNotes(on){
+    body.classList.toggle("show-notes", on);
+    tBtn.classList.toggle("on", on);
+    tBtn.textContent = "🧠 Notes: " + (on ? "ON" : "OFF");
+    try{ localStorage.setItem("psyNotes", on ? "1" : "0"); }catch(e){}
+  }
+  let saved = null; try{ saved = localStorage.getItem("psyNotes"); }catch(e){}
+  setNotes(saved !== "0");
+  tBtn.addEventListener("click", () => setNotes(!body.classList.contains("show-notes")));
+  document.addEventListener("keydown", e => {
+    if (e.key && e.key.toLowerCase() === "n" && !/input|textarea/i.test(e.target.tagName)) setNotes(!body.classList.contains("show-notes"));
+    if (e.key === "Escape"){ closeExit(); flow.classList.remove("open"); }
+  });
+
+  /* ---------- Flow map (auto-built from data-stage / data-name) ---------- */
+  const flow = document.getElementById("flow"), list = document.getElementById("flowList");
+  let lastStage = "", n = 0;
+  document.querySelectorAll("[data-stage]").forEach(el => {
+    const stage = el.dataset.stage;
+    if (stage !== lastStage){
+      const s = document.createElement("li"); s.className = "stage"; s.textContent = stage; list.appendChild(s); lastStage = stage;
+    }
+    n++;
+    const li = document.createElement("li"), a = document.createElement("a");
+    const target = el.id === "stickyCta" ? "widgets" : el.id;
+    a.href = "#" + target;
+    a.innerHTML = "<b>" + String(n).padStart(2,"0") + "</b><span></span>";
+    a.querySelector("span").textContent = el.dataset.name;
+    a.addEventListener("click", () => flow.classList.remove("open"));
+    li.appendChild(a); list.appendChild(li);
+  });
+  document.getElementById("toggleFlow").addEventListener("click", () => flow.classList.toggle("open"));
+  document.getElementById("closeFlow").addEventListener("click", () => flow.classList.remove("open"));
+
+  /* ---------- Countdown (one real deadline, stored so refresh doesn't reset) ----------
+     Live page पर इसे अपनी असली offer deadline से बदलें, जैसे:
+     const deadline = new Date("2026-12-31T23:59:59+05:30").getTime();             */
+  let deadline;
+  try{
+    deadline = parseInt(localStorage.getItem("offerDeadline"), 10);
+    if (!deadline || deadline < Date.now()){ deadline = Date.now() + (2*24*60*60 + 7*60*60 + 23*60)*1000; localStorage.setItem("offerDeadline", deadline); }
+  }catch(e){ deadline = Date.now() + 2*24*60*60*1000; }
+  const pad = v => String(v).padStart(2,"0");
+  function tick(){
+    let ms = Math.max(0, deadline - Date.now());
+    const d = Math.floor(ms/864e5), h = Math.floor(ms%864e5/36e5), m = Math.floor(ms%36e5/6e4), s = Math.floor(ms%6e4/1e3);
+    document.getElementById("cd-d").textContent = pad(d);
+    document.getElementById("cd-h").textContent = pad(h);
+    document.getElementById("cd-m").textContent = pad(m);
+    document.getElementById("cd-s").textContent = pad(s);
+    document.getElementById("annTimer").textContent = (d ? d + "d " : "") + pad(h) + ":" + pad(m) + ":" + pad(s);
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* ---------- Scroll progress + sticky CTA ---------- */
+  const prog = document.getElementById("progress"), sticky = document.getElementById("stickyCta"), hero = document.getElementById("s03");
+  function onScroll(){
+    const h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+    sticky.classList.toggle("show", h.scrollTop > hero.offsetTop + hero.offsetHeight);
+  }
+  addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+  /* ---------- Reveal on scroll + count-up stats ---------- */
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add("in");
+    if (en.target.dataset.count) countUp(en.target);
+    io.unobserve(en.target);
+  }), {threshold:.2});
+  document.querySelectorAll(".reveal,[data-count]").forEach(el => io.observe(el));
+  function countUp(el){
+    const end = parseFloat(el.dataset.count), dec = parseInt(el.dataset.dec || 0, 10), suf = el.dataset.suffix || "", t0 = performance.now(), dur = 1600;
+    (function step(t){
+      const p = Math.min(1, (t - t0)/dur), e = 1 - Math.pow(1-p, 3), v = end*e;
+      el.textContent = (dec ? v.toFixed(dec) : Math.round(v).toLocaleString("en-IN")) + suf;
+      if (p < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+
+  /* ---------- Social-proof toast (DEMO DATA — live पर असली purchases API से भरें) ---------- */
+  const people = [["Sneha","Lucknow","#16a34a"],["Arjun","Bengaluru","#5b3df5"],["Fatima","Hyderabad","#ff6a3d"],["Karan","Indore","#0ea5e9"],["Divya","Kochi","#db2777"]];
+  const toast = document.getElementById("toast"); let ti = 0;
+  function showToast(){
+    const [nm, city, col] = people[ti++ % people.length];
+    document.getElementById("toastName").textContent = nm + " (" + city + ")";
+    document.getElementById("toastAva").textContent = nm[0];
+    document.getElementById("toastAva").style.background = col;
+    document.getElementById("toastTime").textContent = (2 + (ti*3)%9) + " मिनट पहले";
+    toast.classList.add("show");
+    setTimeout(() => toast.classList.remove("show"), 4500);
+  }
+  setTimeout(() => { showToast(); setInterval(showToast, 18000); }, 9000);
+
+  /* ---------- Exit-intent popup (once per session) ---------- */
+  const modal = document.getElementById("exitModal");
+  function openExit(force){
+    let shown = false; try{ shown = sessionStorage.getItem("exitShown") === "1"; }catch(e){}
+    if (shown && !force) return;
+    modal.classList.add("open");
+    try{ sessionStorage.setItem("exitShown","1"); }catch(e){}
+  }
+  function closeExit(){ modal.classList.remove("open"); }
+  document.addEventListener("mouseout", e => { if (!e.relatedTarget && e.clientY <= 0) openExit(false); });
+  document.getElementById("exitClose").addEventListener("click", closeExit);
+  document.getElementById("noThanks").addEventListener("click", closeExit);
+  document.getElementById("demoExit").addEventListener("click", () => openExit(true));
+  modal.addEventListener("click", e => { if (e.target === modal) closeExit(); });
+  document.getElementById("exitForm").addEventListener("submit", e => {
+    e.preventDefault();
+    e.target.innerHTML = "<p style='color:var(--ok);font-weight:800;margin:16px 0'>✅ Guide आपके email पर भेज दी गई है! (demo)</p>";
+    setTimeout(closeExit, 1800);
+  });
+
+  /* ---------- Demo video + buy buttons (placeholders) ---------- */
+  const demo = document.getElementById("demoBox");
+  const playDemo = () => { demo.innerHTML = "<p style='padding:20px;text-align:center'>यहाँ अपना YouTube/Vimeo embed लगाएँ<br><small>(&lt;iframe src=\"...\"&gt;)</small></p>"; };
+  demo.addEventListener("click", playDemo);
+  demo.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); playDemo(); } });
+  document.querySelectorAll(".buy").forEach(b => b.addEventListener("click", e => {
+    e.preventDefault(); alert("यहाँ अपना checkout link (Razorpay / Stripe / Instamojo) लगाएँ।");
+  }));
+})();
+</script>
+</body>
+</html>
